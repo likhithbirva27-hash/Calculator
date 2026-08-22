@@ -16,7 +16,12 @@ export function Text({ variant = 'body', color, weight, style, children, ...rest
   return (
     <RNText
       style={[
-        { fontFamily: weight ? font[weight] : base.fontFamily, fontSize: base.fontSize, lineHeight: base.lineHeight },
+        {
+          fontFamily: weight ? font[weight] : base.fontFamily,
+          fontSize: base.fontSize,
+          lineHeight: base.lineHeight,
+          letterSpacing: base.letterSpacing,
+        },
         { color: color ?? colors.textPrimary },
         style,
       ]}

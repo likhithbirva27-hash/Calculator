@@ -12,6 +12,11 @@ import {
   Manrope_700Bold,
   Manrope_800ExtraBold,
 } from '@expo-google-fonts/manrope';
+import {
+  Unbounded_700Bold,
+  Unbounded_800ExtraBold,
+  Unbounded_900Black,
+} from '@expo-google-fonts/unbounded';
 import { ThemeProvider, useTheme } from './src/theme';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { useHydrated } from './src/store/useStore';
@@ -39,10 +44,13 @@ export default function App() {
     Manrope_600SemiBold,
     Manrope_700Bold,
     Manrope_800ExtraBold,
+    Unbounded_700Bold,
+    Unbounded_800ExtraBold,
+    Unbounded_900Black,
   });
 
   if (!fontsLoaded) {
-    return <View style={{ flex: 1, backgroundColor: '#0A0B12' }} />;
+    return <View style={{ flex: 1, backgroundColor: '#0A0A0F' }} />;
   }
 
   return (

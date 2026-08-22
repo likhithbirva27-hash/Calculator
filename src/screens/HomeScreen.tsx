@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme';
-import { ScreenContainer, Text, Card, CategoryIcon, AmountText, TransactionRow, EmptyState, IconButton } from '../components';
+import { ScreenContainer, Text, Card, CategoryIcon, AmountText, TransactionRow, EmptyState, IconButton, Glow } from '../components';
 import { DonutChart } from '../components/charts';
 import { useStore } from '../store/useStore';
 import { getCategoryById } from '../data/categories';
@@ -12,7 +12,7 @@ import { monthLabel } from '../utils/date';
 import { useAppNavigation } from '../navigation/hooks';
 
 export function HomeScreen() {
-  const { colors, space, radius } = useTheme();
+  const { colors, space, radius, isDark } = useTheme();
   const navigation = useAppNavigation();
   const transactions = useStore((s) => s.transactions);
   const categories = useStore((s) => s.categories);
@@ -50,39 +50,47 @@ export function HomeScreen() {
           <IconButton name="settings-outline" onPress={() => navigation.navigate('Settings')} />
         </View>
 
-        <Card style={[styles.balanceCard, { backgroundColor: colors.primary, marginTop: space.lg }]} elevated>
-          <Text variant="caption" color="rgba(255,255,255,0.8)">
-            Balance this month
-          </Text>
-          <Text variant="display" color={colors.onPrimary} style={{ marginTop: 4 }}>
-            {formatCurrency(balance, currency)}
-          </Text>
-          <View style={[styles.statsRow, { marginTop: space.lg }]}>
-            <View style={styles.statItem}>
-              <View style={styles.statLabelRow}>
-                <Ionicons name="arrow-down-circle" size={16} color="rgba(255,255,255,0.9)" />
-                <Text variant="small" color="rgba(255,255,255,0.85)" style={{ marginLeft: 4 }}>
-                  Income
+        <View style={{ position: 'relative', marginTop: space.lg }}>
+          <Glow
+            color={colors.primary}
+            size={320}
+            opacity={isDark ? 0.55 : 0.3}
+            style={{ top: -70, left: '50%', transform: [{ translateX: -160 }] }}
+          />
+          <Card style={[styles.balanceCard, { backgroundColor: colors.primary }]} elevated>
+            <Text variant="caption" color={colors.onPrimarySoft}>
+              Balance this month
+            </Text>
+            <Text variant="display" color={colors.onPrimary} style={{ marginTop: 4 }}>
+              {formatCurrency(balance, currency)}
+            </Text>
+            <View style={[styles.statsRow, { marginTop: space.lg }]}>
+              <View style={styles.statItem}>
+                <View style={styles.statLabelRow}>
+                  <Ionicons name="arrow-down-circle" size={16} color={colors.onPrimarySoft} />
+                  <Text variant="small" color={colors.onPrimarySoft} style={{ marginLeft: 4 }}>
+                    Income
+                  </Text>
+                </View>
+                <Text variant="bodyLarge" weight="bold" color={colors.onPrimary} style={{ marginTop: 2 }}>
+                  {formatCurrency(income, currency)}
                 </Text>
               </View>
-              <Text variant="bodyLarge" weight="bold" color={colors.onPrimary} style={{ marginTop: 2 }}>
-                {formatCurrency(income, currency)}
-              </Text>
-            </View>
-            <View style={[styles.statDivider, { backgroundColor: 'rgba(255,255,255,0.25)' }]} />
-            <View style={styles.statItem}>
-              <View style={styles.statLabelRow}>
-                <Ionicons name="arrow-up-circle" size={16} color="rgba(255,255,255,0.9)" />
-                <Text variant="small" color="rgba(255,255,255,0.85)" style={{ marginLeft: 4 }}>
-                  Expenses
+              <View style={[styles.statDivider, { backgroundColor: colors.onPrimaryFaint }]} />
+              <View style={styles.statItem}>
+                <View style={styles.statLabelRow}>
+                  <Ionicons name="arrow-up-circle" size={16} color={colors.onPrimarySoft} />
+                  <Text variant="small" color={colors.onPrimarySoft} style={{ marginLeft: 4 }}>
+                    Expenses
+                  </Text>
+                </View>
+                <Text variant="bodyLarge" weight="bold" color={colors.onPrimary} style={{ marginTop: 2 }}>
+                  {formatCurrency(expense, currency)}
                 </Text>
               </View>
-              <Text variant="bodyLarge" weight="bold" color={colors.onPrimary} style={{ marginTop: 2 }}>
-                {formatCurrency(expense, currency)}
-              </Text>
             </View>
-          </View>
-        </Card>
+          </Card>
+        </View>
 
         <View style={[styles.sectionHeader, { marginTop: space.xl }]}>
           <Text variant="h3">Spending breakdown</Text>

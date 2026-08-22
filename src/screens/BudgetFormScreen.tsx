@@ -123,6 +123,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 28,
     marginLeft: 8,
-    fontFamily: 'Manrope_800ExtraBold',
+    fontFamily: 'Unbounded_800ExtraBold',
   },
 });

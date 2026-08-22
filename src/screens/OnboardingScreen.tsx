@@ -2,33 +2,33 @@ import React, { useRef, useState } from 'react';
 import { Dimensions, NativeScrollEvent, NativeSyntheticEvent, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme';
-import { ScreenContainer, Text, PrimaryButton, Chip } from '../components';
+import { ScreenContainer, Text, PrimaryButton, Chip, Glow } from '../components';
 import { useStore } from '../store/useStore';
 import { currencyOptions } from '../utils/currency';
 import { CurrencyCode } from '../types';
 
 const { width } = Dimensions.get('window');
 
-const slides: { icon: keyof typeof Ionicons.glyphMap; title: string; subtitle: string }[] = [
+const slides: { icon: keyof typeof Ionicons.glyphMap; word: string; subtitle: string }[] = [
   {
     icon: 'wallet-outline',
-    title: 'Track every expense',
-    subtitle: 'Log spending in seconds and see exactly where your money goes.',
+    word: 'CONTROL',
+    subtitle: 'Log every expense the second it happens — no spreadsheets, no guesswork.',
   },
   {
     icon: 'pie-chart-outline',
-    title: 'Understand your habits',
-    subtitle: 'Beautiful breakdowns by category help you spot patterns instantly.',
+    word: 'CLARITY',
+    subtitle: 'Bold breakdowns by category show exactly where your money goes each month.',
   },
   {
     icon: 'trending-up-outline',
-    title: 'Hit your budget goals',
-    subtitle: 'Set monthly limits per category and stay on track effortlessly.',
+    word: 'MOMENTUM',
+    subtitle: 'Set monthly limits per category and watch your progress build.',
   },
 ];
 
 export function OnboardingScreen() {
-  const { colors, space, radius } = useTheme();
+  const { colors, space, radius, isDark } = useTheme();
   const completeOnboarding = useStore((s) => s.completeOnboarding);
   const [index, setIndex] = useState(0);
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
@@ -52,16 +52,27 @@ export function OnboardingScreen() {
       >
         {slides.map((slide, i) => (
           <View key={i} style={[styles.slide, { width }]}>
-            <View
-              style={[
-                styles.iconWrap,
-                { backgroundColor: colors.primarySoft, borderRadius: radius.xl, marginBottom: space.xl },
-              ]}
-            >
-              <Ionicons name={slide.icon} size={56} color={colors.primary} />
+            <View style={{ position: 'relative' }}>
+              <Glow
+                color={colors.primary}
+                size={200}
+                opacity={isDark ? 0.6 : 0.32}
+                style={{ top: -40, left: -40 }}
+              />
+              <View
+                style={[
+                  styles.iconWrap,
+                  { backgroundColor: colors.primarySoft, borderRadius: radius.xl, marginBottom: space.xl },
+                ]}
+              >
+                <Ionicons name={slide.icon} size={56} color={colors.primary} />
+              </View>
             </View>
             <Text variant="h1" style={styles.centerText}>
-              {slide.title}
+              <Text variant="h1" color={colors.primary}>
+                +
+              </Text>
+              {slide.word}
             </Text>
             <Text variant="bodyLarge" color={colors.textSecondary} style={[styles.centerText, { marginTop: space.sm }]}>
               {slide.subtitle}
